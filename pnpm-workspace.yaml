@@ -11,6 +11,11 @@ allowBuilds:
   esbuild: true
   spawn-sync: true
 
+# vite is transitive (vitest, wxt). Keep every resolved vite on a build patched
+# for CVE-2026-140097 (8.3.7+) while staying on major 8.
+overrides:
+  vite: ^8.3.7
+
 catalog:
   '@eslint/js': 10.0.1
   '@types/node': 24.13.3
